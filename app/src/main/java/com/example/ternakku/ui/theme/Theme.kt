@@ -1,57 +1,53 @@
 package com.example.ternakku.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = GreenPrimary,
+    onPrimary = androidx.compose.ui.graphics.Color.White,
+    primaryContainer = GreenContainer,
+    onPrimaryContainer = GreenOnContainer,
+    secondary = GreenSecondary,
+    onSecondary = androidx.compose.ui.graphics.Color.White,
+    secondaryContainer = GreenContainer,
+    onSecondaryContainer = GreenOnContainer,
+    tertiary = EarthBrown,
+    background = SurfaceApp,
+    onBackground = TextPrimary,
+    surface = SurfaceCard,
+    onSurface = TextPrimary,
+    surfaceVariant = GreenContainer,
+    onSurfaceVariant = TextSecondary,
+    error = DangerRed,
+    errorContainer = DangerContainer,
+    outline = androidx.compose.ui.graphics.Color(0xFFBFCBB8)
+)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColorScheme = darkColorScheme(
+    primary = GreenAccent,
+    onPrimary = GreenPrimaryVariant,
+    primaryContainer = GreenPrimaryVariant,
+    onPrimaryContainer = GreenContainer,
+    secondary = GreenAccent,
+    tertiary = AmberWarn,
+    background = androidx.compose.ui.graphics.Color(0xFF10160F),
+    onBackground = androidx.compose.ui.graphics.Color(0xFFE6EFE2),
+    surface = androidx.compose.ui.graphics.Color(0xFF161E15),
+    onSurface = androidx.compose.ui.graphics.Color(0xFFE6EFE2),
+    error = androidx.compose.ui.graphics.Color(0xFFFFB4AB)
 )
 
 @Composable
 fun TernakKuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
         typography = Typography,
         content = content
     )
