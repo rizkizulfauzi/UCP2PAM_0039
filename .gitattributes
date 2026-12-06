@@ -1,0 +1,23 @@
+# Normalisasi akhir baris file teks (hindari warning LF/CRLF saat commit)
+* text=auto
+
+# Source code
+*.kt        text
+*.kts       text
+*.java      text
+*.xml       text
+*.md        text
+*.properties text
+*.pro        text
+*.toml      text
+
+# Script
+gradlew     text eol=lf
+*.sh        text eol=lf
+*.bat       text eol=crlf
+
+# Binary
+*.png       binary
+*.webp      binary
+*.jar       binary
+*.apk       binary
