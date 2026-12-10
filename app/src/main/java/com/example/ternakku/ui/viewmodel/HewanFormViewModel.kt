@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 data class HewanFormUiState(
     val hewanId: Int? = null,
@@ -92,7 +95,12 @@ class HewanFormViewModel(
         val state = _uiState.value
         val namaError = if (state.nama.isBlank()) "Nama ternak wajib diisi" else null
         val jenisError = if (state.jenis.isBlank()) "Jenis ternak wajib diisi" else null
-        val tanggalError = if (state.tanggalLahir.isBlank()) "Tanggal lahir wajib dipilih" else null
+        val hariIni = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val tanggalError = when {
+            state.tanggalLahir.isBlank() -> "Tanggal lahir wajib dipilih"
+            state.tanggalLahir > hariIni -> "Tanggal lahir tidak boleh melebihi hari ini"
+            else -> null
+        }
         val hargaValue = state.harga.toIntOrNull()
         val hargaError = when {
             state.harga.isBlank() -> "Harga wajib diisi"

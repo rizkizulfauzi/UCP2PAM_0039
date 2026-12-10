@@ -30,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -50,6 +51,7 @@ import com.example.ternakku.core.ui.components.LoadingView
 import com.example.ternakku.core.ui.components.PrimaryButton
 import com.example.ternakku.ui.viewmodel.HewanFormUiState
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -220,7 +222,16 @@ fun HewanFormScreen(
     }
 
     if (showDatePicker) {
-        val datePickerState = rememberDatePickerState()
+        // Tanggal setelah hari ini tidak bisa dipilih
+        val datePickerState = rememberDatePickerState(
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                    utcTimeMillis <= System.currentTimeMillis()
+
+                override fun isSelectableYear(year: Int): Boolean =
+                    year <= Calendar.getInstance().get(Calendar.YEAR)
+            }
+        )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
