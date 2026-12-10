@@ -9,7 +9,8 @@ const Hewan = sequelize.define('Hewan', {
   },
   nama: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
   },
   jenis: {
     type: DataTypes.STRING,

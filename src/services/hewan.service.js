@@ -1,9 +1,28 @@
 const { db } = require('../models');
 
 class HewanService {
+  /**
+   * Cek ternak dengan nama yang sama (tidak membedakan huruf besar/kecil).
+   * Dipakai sebelum create/update supaya data tidak dobel.
+   */
+  static async findByNama(nama, transaction = null, excludeId = null) {
+    if (!nama) return null;
+    const { Op } = require('sequelize');
+    const where = { nama: { [Op.like]: String(nama).trim() } };
+    if (excludeId) {
+      where.id = { [Op.ne]: excludeId };
+    }
+    return await db.Hewan.findOne({ where, transaction });
+  }
+
   static async create(payload) {
     const t = await db.sequelize.transaction();
     try {
+      const duplikat = await this.findByNama(payload.nama, t);
+      if (duplikat) {
+        throw new Error(`Ternak dengan nama "${String(payload.nama).trim()}" sudah terdaftar`);
+      }
+
       const hewan = await db.Hewan.create(payload, { transaction: t });
       
       await t.commit();
@@ -30,9 +49,16 @@ class HewanService {
     const t = await db.sequelize.transaction();
     try {
       const hewan = await this.getById(id, t); 
+
+      if (payload.nama) {
+        const duplikat = await this.findByNama(payload.nama, t, hewan.id);
+        if (duplikat) {
+          throw new Error(`Ternak dengan nama "${String(payload.nama).trim()}" sudah terdaftar`);
+        }
+      }
       
       const updatedHewan = await hewan.update(payload, { transaction: t });
-      
+
       await t.commit();
       return updatedHewan;
     } catch (error) {

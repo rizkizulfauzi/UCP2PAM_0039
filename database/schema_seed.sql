@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS `hewans` (
   `status`        ENUM('tersedia','terjual') DEFAULT 'tersedia',
   `createdAt`     DATETIME NOT NULL,
   `updatedAt`     DATETIME NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_hewans_nama` (`nama`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Akun demo (password: Admin12345, hash bcrypt cost 10)
