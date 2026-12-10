@@ -48,10 +48,6 @@ class HewanListViewModel(
     private val _uiState = MutableStateFlow(HewanListUiState())
     val uiState: StateFlow<HewanListUiState> = _uiState.asStateFlow()
 
-    init {
-        load()
-    }
-
     fun load(isRefresh: Boolean = false) {
         viewModelScope.launch {
             _uiState.update {

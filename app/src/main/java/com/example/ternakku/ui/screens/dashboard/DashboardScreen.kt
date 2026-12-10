@@ -68,6 +68,8 @@ fun DashboardScreen(
     onNavigate: (String) -> Unit,
     onSessionExpired: () -> Unit
 ) {
+    LaunchedEffect(Unit) { onRefresh() }
+
     LaunchedEffect(state.sessionExpired) {
         if (state.sessionExpired) onSessionExpired()
     }
